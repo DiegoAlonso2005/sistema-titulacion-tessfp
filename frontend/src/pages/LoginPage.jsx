@@ -39,7 +39,7 @@ export default function LoginPage() {
           {/* Columna Izquierda: Logotipo Oficial Institucional TESSFP */}
           <div className="relative flex items-center justify-center py-6 md:py-10">
             <img
-              src="/logo-tessfp.png"
+              src={`${import.meta.env.BASE_URL}logo-tessfp.png`}
               alt="Tecnológico de Estudios Superiores de San Felipe del Progreso"
               className="w-64 sm:w-[280px] max-w-[280px] h-auto object-contain"
             />

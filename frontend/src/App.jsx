@@ -18,10 +18,11 @@ function Protegida({ children }) {
 export default function App() {
   return (
     <AuthProvider>
-      <BrowserRouter>
+      <BrowserRouter basename="/titulacion">
         <Routes>
           <Route path="/login" element={<LoginPage />} />
           <Route path="/" element={<Protegida><DashboardPage /></Protegida>} />
+          <Route path="/dashboard" element={<Protegida><DashboardPage /></Protegida>} />
           <Route path="/alumnos" element={<Protegida><AlumnosPage /></Protegida>} />
           <Route path="/docentes" element={<Protegida><DocentesPage /></Protegida>} />
           <Route path="/disponibilidad" element={<Protegida><DisponibilidadPage /></Protegida>} />

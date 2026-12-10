@@ -1,7 +1,9 @@
 import axios from 'axios'
 
+const BASE_PATH = (import.meta.env.BASE_URL || '/titulacion/').replace(/\/+$/, '')
+
 const api = axios.create({
-  baseURL: '/api',
+  baseURL: (import.meta.env.VITE_API_URL || '/api').trim(),
   headers: { 'Content-Type': 'application/json' },
 })
 
@@ -20,7 +22,7 @@ api.interceptors.response.use(
     if (err.response?.status === 401 && !esLogin) {
       localStorage.removeItem('token')
       localStorage.removeItem('user')
-      window.location.href = '/login'
+      window.location.href = `${BASE_PATH}/login`
     }
     return Promise.reject(err)
   }

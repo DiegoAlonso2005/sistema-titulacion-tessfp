@@ -1,0 +1,16 @@
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /titulacion/
+
+    # No interceptar peticiones dirigidas a la API PHP (/titulacion/api/*)
+    RewriteRule ^api(/|$) - [L]
+
+    # Servir archivos y directorios existentes normalmente (assets, logo, etc.)
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+
+    # Redirigir cualquier ruta interna de React Router a /titulacion/index.html
+    RewriteRule ^ /titulacion/index.html [L]
+</IfModule>
