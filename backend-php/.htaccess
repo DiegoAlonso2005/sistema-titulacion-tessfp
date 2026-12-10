@@ -1,0 +1,26 @@
+# ============================================================================
+# Apache .htaccess — API REST Sistema de Titulación TESSFP (PHP 8+ / PDO)
+# Enruta todas las peticiones /api/* hacia index.php y preserva Authorization
+# ============================================================================
+
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Preservar el encabezado Authorization (necesario en Apache CGI / FastCGI / PHP-FPM)
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule ^ - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # Bloquear acceso directo a carpetas internas
+    RewriteRule ^(config|core|controllers)(/|$) - [F,L,NC]
+
+    # Redirigir todas las rutas no existentes como archivo físico a index.php
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ index.php [QSA,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+</IfModule>
